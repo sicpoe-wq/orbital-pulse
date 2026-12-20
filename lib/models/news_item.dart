@@ -53,6 +53,17 @@ class NewsItem {
 
 enum NewsCategory {
   elon,
+  ai,
   robotics,
-  space,
+  space;
+
+  /// The four news topics, in the order shown in the News tab switcher.
+  static const List<NewsCategory> newsTopics = [elon, ai, robotics, space];
+
+  String get label => switch (this) {
+        NewsCategory.elon => 'Elon',
+        NewsCategory.ai => 'AI',
+        NewsCategory.robotics => 'Robotics',
+        NewsCategory.space => 'Space',
+      };
 }

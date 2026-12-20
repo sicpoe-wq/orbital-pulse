@@ -3,12 +3,38 @@
 Polished Flutter Android app that organizes latest technology happenings with focus on:
 
 1. **Elon Musk projects** — SpaceX, Tesla, xAI, Neuralink, Boring Company, Starlink
-2. **Robotics** around the world
-3. **Space technology** news
-4. **Rocket launches** — scheduled windows, payload info, live-stream links
-5. **Videos** — newest real YouTube videos (Elon / Robotics / Space filter chips)
+2. **AI** — news and updates from AI labs and tech publishers (new in 0.4.0)
+3. **Robotics** around the world
+4. **Space technology** news
+5. **Rocket launches** — scheduled windows, payload info, live-stream links
+6. **Videos** — newest real YouTube videos (Elon / AI / Robotics / Space filter chips)
 
-Material 3 dark theme, modern tech aesthetic, bottom navigation across the five sections.
+## Navigation (0.4.0)
+
+Material 3 dark theme, modern tech aesthetic. The bottom navigation has three destinations:
+
+- **News** — a top switcher with four topics: **Elon · AI · Robotics · Space**. Tap a topic or
+  swipe left/right to move between them. Each topic keeps its loaded stories and scroll
+  position while you switch. The app bar shows the current topic (e.g. "News · AI").
+- **Launches**
+- **Videos** — filter chips **Elon · AI · Robotics · Space**.
+
+To see AI news: open **News** and tap **AI** (second topic). To see AI videos: open **Videos**
+and tap the **AI** chip.
+
+### AI news sources
+
+Direct publisher RSS/Atom feeds, verified live (Dec 2026): TechCrunch AI, The Verge AI,
+Ars Technica AI, MIT Technology Review AI, The Decoder, WIRED AI, OpenAI News,
+Google DeepMind blog, Google AI blog (non-AI posts filtered out by title), and the
+Hugging Face blog. Feeds are merged, de-duplicated by link and title, and sorted newest
+first. Topic tags: OpenAI, Anthropic, Google, xAI, Meta, NVIDIA, Open Source, Agents, Models.
+
+### AI video channels
+
+Public YouTube channel RSS feeds, verified live (Dec 2026): Two Minute Papers, AI Explained,
+Matt Wolfe, Matthew Berman, Wes Roth, TheAIGRID, bycloud, Sam Witteveen, OpenAI,
+Google DeepMind, Anthropic, plus NVIDIA and Fireship (AI-related titles only).
 
 All content is live: news from public RSS/Atom feeds (`lib/services/feed_sources.dart`),
 launches from Launch Library 2, and videos from public YouTube channel RSS feeds
@@ -52,7 +78,7 @@ lib/
   models/          news_item.dart, launch_item.dart, video_item.dart
   services/        feed_*, news_service, launch_service, video_* , cache_store
   widgets/         news_card.dart, launch_card.dart, video_card.dart, ...
-  screens/         home_shell.dart, news_feed_screen.dart, launches_screen.dart, videos_screen.dart
+  screens/         home_shell.dart, news_section.dart, news_feed_screen.dart, launches_screen.dart, videos_screen.dart
 ```
 
 ## Setup
@@ -105,6 +131,4 @@ flutter analyze
 
 ## Notes
 
-- Pull-to-refresh is stubbed (reloads sample data + snackbar).
-- Launch **Watch stream** buttons open placeholder official YouTube channels.
 - Package ID: `com.tim.orbital_pulse`

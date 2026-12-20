@@ -2,6 +2,7 @@ import 'package:xml/xml.dart';
 
 import '../models/news_item.dart';
 import '../models/video_item.dart';
+import 'feed_parser.dart';
 import 'video_sources.dart';
 
 /// Parses a YouTube channel Atom feed into [VideoItem]s. Pure Dart.
@@ -71,6 +72,8 @@ class VideoParser {
       elonTagRules.forEach((tag, re) {
         if (re.hasMatch(title)) tags.add(tag);
       });
+    } else if (cat == NewsCategory.ai) {
+      tags.addAll(FeedParser.tagsFor(cat, title));
     }
 
     return VideoItem(

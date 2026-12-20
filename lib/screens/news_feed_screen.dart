@@ -7,7 +7,7 @@ import '../widgets/news_card.dart';
 import '../widgets/section_header.dart';
 import '../widgets/state_views.dart';
 
-/// Live news list (RSS/Atom) for the Elon / Robotics / Space tabs.
+/// Live news list (RSS/Atom) for one News topic (Elon / AI / Robotics / Space).
 class NewsFeedScreen extends StatefulWidget {
   const NewsFeedScreen({
     super.key,
@@ -24,7 +24,12 @@ class NewsFeedScreen extends StatefulWidget {
   State<NewsFeedScreen> createState() => _NewsFeedScreenState();
 }
 
-class _NewsFeedScreenState extends State<NewsFeedScreen> {
+class _NewsFeedScreenState extends State<NewsFeedScreen>
+    with AutomaticKeepAliveClientMixin {
+  // Keep loaded stories and scroll position when swiping between News topics.
+  @override
+  bool get wantKeepAlive => true;
+
   static const _staleAfter = Duration(minutes: 15);
 
   final _service = NewsService();
@@ -104,6 +109,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final theme = Theme.of(context);
 
     Widget body;
@@ -141,6 +147,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       onRefresh: () => _fetch(userInitiated: true),
       color: theme.colorScheme.primary,
       child: CustomScrollView(
+        key: PageStorageKey('news_${widget.category.name}'),
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverToBoxAdapter(

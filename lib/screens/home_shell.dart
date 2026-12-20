@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../models/news_item.dart';
 import 'launches_screen.dart';
-import 'news_feed_screen.dart';
+import 'news_section.dart';
 import 'videos_screen.dart';
 
+/// Bottom navigation: News (Elon · AI · Robotics · Space sub-tabs),
+/// Launches, and Videos.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -14,30 +16,19 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+  NewsCategory _newsTopic = NewsCategory.elon;
 
-  static const _titles = [
-    'Elon Pulse',
-    'Robotics',
-    'Space Tech',
-    'Launches',
-    'Videos',
-  ];
+  String get _label => switch (_index) {
+        0 => 'News · ${_newsTopic.label}',
+        1 => 'Launches',
+        _ => 'Videos',
+      };
 
   late final List<Widget> _pages = [
-    const NewsFeedScreen(
-      category: NewsCategory.elon,
-      title: 'Elon projects',
-      subtitle: 'SpaceX · Tesla · xAI · Neuralink · Boring Company',
-    ),
-    const NewsFeedScreen(
-      category: NewsCategory.robotics,
-      title: 'Robotics worldwide',
-      subtitle: 'Humanoids, warehouse bots, and autonomy advances',
-    ),
-    const NewsFeedScreen(
-      category: NewsCategory.space,
-      title: 'Space technology',
-      subtitle: 'Agencies, observatories, and orbital industry',
+    NewsSection(
+      onTopicChanged: (t) {
+        if (mounted) setState(() => _newsTopic = t);
+      },
     ),
     const LaunchesScreen(),
     const VideosScreen(),
@@ -63,7 +54,7 @@ class _HomeShellState extends State<HomeShell> {
             padding: const EdgeInsets.only(right: 12),
             child: Center(
               child: Text(
-                _titles[_index],
+                _label,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: Colors.white54,
                     ),
@@ -81,19 +72,9 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.bolt_outlined),
-            selectedIcon: Icon(Icons.bolt),
-            label: 'Elon',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.smart_toy_outlined),
-            selectedIcon: Icon(Icons.smart_toy),
-            label: 'Robotics',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.public_outlined),
-            selectedIcon: Icon(Icons.public),
-            label: 'Space',
+            icon: Icon(Icons.article_outlined),
+            selectedIcon: Icon(Icons.article),
+            label: 'News',
           ),
           NavigationDestination(
             icon: Icon(Icons.rocket_outlined),

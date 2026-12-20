@@ -28,19 +28,15 @@ class VideosScreen extends StatefulWidget {
 class _VideosScreenState extends State<VideosScreen> {
   static const _staleAfter = Duration(minutes: 15);
 
-  static const _labels = {
-    NewsCategory.elon: 'Elon',
-    NewsCategory.robotics: 'Robotics',
-    NewsCategory.space: 'Space',
-  };
   static const _subtitles = {
     NewsCategory.elon: 'SpaceX · Tesla · xAI · Neuralink · Starlink',
+    NewsCategory.ai: 'AI explainers, labs, and weekly AI news',
     NewsCategory.robotics: 'Humanoids and robot makers',
     NewsCategory.space: 'Agencies, launches, and space news channels',
   };
 
   final _service = VideoService();
-  final _states = {for (final c in NewsCategory.values) c: _CatState()};
+  final _states = {for (final c in NewsCategory.newsTopics) c: _CatState()};
   NewsCategory _cat = NewsCategory.elon;
 
   _CatState get _s => _states[_cat]!;
@@ -179,9 +175,9 @@ class _VideosScreenState extends State<VideosScreen> {
               child: Wrap(
                 spacing: 8,
                 children: [
-                  for (final c in NewsCategory.values)
+                  for (final c in NewsCategory.newsTopics)
                     ChoiceChip(
-                      label: Text(_labels[c]!),
+                      label: Text(c.label),
                       selected: c == cat,
                       onSelected: (_) => _select(c),
                     ),

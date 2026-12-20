@@ -22,7 +22,11 @@ class FeedParser {
       final item = isAtom
           ? _atom(e, source, category)
           : _rss(e, source, category);
-      if (item != null) out.add(item);
+      if (item != null &&
+          (source.keywords == null ||
+              source.keywords!.hasMatch(item.title))) {
+        out.add(item);
+      }
       if (out.length >= source.maxItems) break;
     }
     return out;
@@ -129,7 +133,31 @@ class FeedParser {
     'Boring Co': ['boring company'],
   };
 
+  /// Topic tags for the AI section (company / lab names and common themes).
+  static final _aiTags = <String, RegExp>{
+    'OpenAI': RegExp(r'\bopenai\b|\bchatgpt\b|\bgpt[- ]?\d|\bsora\b|\bcodex\b', caseSensitive: false),
+    'Anthropic': RegExp(r'\banthropic\b|\bclaude\b', caseSensitive: false),
+    'Google': RegExp(r'\bgoogle\b|\bgemini\b|\bdeepmind\b|\bnano banana\b|\bnotebooklm\b', caseSensitive: false),
+    'xAI': RegExp(r'\bxai\b|\bgrok\b', caseSensitive: false),
+    'Meta': RegExp(r'\bmeta\b|\bllama\b', caseSensitive: false),
+    'NVIDIA': RegExp(r'\bnvidia\b', caseSensitive: false),
+    'Open Source': RegExp(
+        r'open[- ]source|open[- ]weight|\bhugging ?face\b|\bdeepseek\b|\bqwen\b|\bmistral\b|\bollama\b', caseSensitive: false),
+    'Agents': RegExp(r'\bagents?\b|\bagentic\b', caseSensitive: false),
+    'Models': RegExp(r'\bmodels?\b|\bllm s?\b|\bllms?\b|foundation model', caseSensitive: false),
+  };
+
+  /// Tags for a video title, by category (same rules as news where defined).
+  static List<String> tagsFor(NewsCategory cat, String text) =>
+      autoTags(cat, text).take(3).toList();
+
   static Iterable<String> autoTags(NewsCategory cat, String text) sync* {
+    if (cat == NewsCategory.ai) {
+      for (final entry in _aiTags.entries) {
+        if (entry.value.hasMatch(text)) yield entry.key;
+      }
+      return;
+    }
     if (cat != NewsCategory.elon) return;
     final t = text.toLowerCase();
     for (final entry in _elonTags.entries) {
